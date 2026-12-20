@@ -1,0 +1,6 @@
+.DS_Store
+.backups/
+.superpowers/
+.taste-skill/
+docs/superpowers/
+node_modules/

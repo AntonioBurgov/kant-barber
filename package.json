@@ -1,0 +1,8 @@
+{
+  "name": "kant-barber",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:gs": "node apps-script/build.mjs"
+  }
+}
