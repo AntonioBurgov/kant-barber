@@ -101,6 +101,10 @@ main > #top.hero.is-static { height: 100svh; }
 .beats p { grid-area: 1 / 1; max-width: none; font: 800 clamp(78px, min(12vw, 18svh), 190px)/.88 var(--font-display); letter-spacing: -.015em;
   opacity: 0; transform: translateY(12px); transition: opacity 200ms ease, transform 260ms var(--out); }
 #top:not([data-beat="2"], [data-beat="3"], .is-static) .beats p:first-child, .is-static .beats p:last-child, [data-beat="2"] .beats p:nth-child(2), [data-beat="3"] .beats p:last-child { opacity: 1; transform: none; }
+/* the lines not on screen are hidden outright, not only see-through: the page's load-in animation fades in
+   every line of the hero, and without this all three would stand on top of each other while it runs */
+.beats p { visibility: hidden; transition-property: opacity, transform, visibility; transition-delay: 0s, 0s, 260ms; }
+#top:not([data-beat="2"], [data-beat="3"], .is-static) .beats p:first-child, .is-static .beats p:last-child, [data-beat="2"] .beats p:nth-child(2), [data-beat="3"] .beats p:last-child { visibility: visible; transition-delay: 0s; }
 .base { position: absolute; inset: auto 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 600; }
 .base a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 .base [data-next-slot] { margin-left: auto; }
@@ -350,3 +354,13 @@ footer { padding: 64px 0 32px; }
   main > #top.hero { height: 100svh; }
   :is(.cta, .line, .dock a, nav a, #menu, #calendar button):is(:hover, :active) { transform: none !important; }
 }
+
+/* No light band when the page is pulled past its top or its bottom: the bounce is off, and where a
+   browser bounces anyway it shows the hero's colour above and the footer's below */
+html { overscroll-behavior-y: none; background: linear-gradient(var(--night) 50%, var(--bg) 50%); }
+body { overscroll-behavior-y: none; }
+
+/* The header slides away while you scroll down and comes back as soon as you scroll up */
+header.top { transition: translate 450ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease; }
+header.top.away { translate: 0 -100%; }
+@media (prefers-reduced-motion: reduce) { header.top { transition: none; } }
