@@ -6,6 +6,7 @@ stand-ins: replace the three team portraits with the real barbers before a real 
 
 | File | Pexels |
 |---|---|
+| critique (the photo with the points) | https://www.pexels.com/photo/39559270/ |
 | step-talk | https://www.pexels.com/photo/7518734/ |
 | step-length | https://www.pexels.com/photo/39559315/ |
 | step-blend | https://www.pexels.com/photo/39559270/ |

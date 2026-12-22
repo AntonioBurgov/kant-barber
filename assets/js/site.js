@@ -68,6 +68,14 @@
     if (d.open) looks.forEach((img, n) => { img.classList.toggle('on', n === i); if (n === i) img.loading = 'eager'; });
   }));
 
+  // Critique: a point on the photo shows its note
+  const points = [...document.querySelectorAll('.crit-pic button')];
+  const notes = [...document.querySelectorAll('#crit-notes li')];
+  points.forEach((b, i) => b.addEventListener('click', () => {
+    points.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i)));
+    notes.forEach((x, n) => x.classList.toggle('on', n === i));
+  }));
+
   // Header: see-through over the video, solid on the page. Phone bar: between the hero and the calendar.
   const header = $('header');
   const hero = $('#top');

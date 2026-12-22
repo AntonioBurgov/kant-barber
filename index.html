@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/sofia.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/moments/photo-chapters/moment.css"><link rel="stylesheet" href="assets/moments/picture-develops/moment.css">
+<link rel="stylesheet" href="assets/moments/picture-develops/moment.css">
 <link rel="stylesheet" href="assets/site.css">
 <script type="module" src="assets/system.js"></script><script type="module" src="assets/motion/motion.js"></script>
 </head>
@@ -105,16 +105,29 @@
   </figure>
 </div></section>
 
-<section data-moment="photo-chapters" id="steps"><div class="wrap rail mo-ph">
-  <div class="mo-ph__head"><p class="label">40 минути на стола</p><h2>Критика на чистия кант</h2></div>
-  <ol class="mo-ph__list">
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/step-talk.webp" width="1600" height="900" alt="Бръснарят слага наметалото на клиент"></figure><h3>Първо говорим</h3><p>Как носиш косата си и какво те дразни, когато порасне. Машинката чака.</p></li>
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/step-length.webp" width="1600" height="900" alt="Ножица и пръсти, които мерят дължината"></figure><h3>Дължината</h3><p>Показваме ти с пръсти колко ще падне. Режем, след като кимнеш.</p></li>
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/step-blend.webp" width="1600" height="900" alt="Машинка прелива косата отстрани"></figure><h3>Преливането</h3><p>Отстрани сваляме на степени, докато преходът спре да се вижда.</p></li>
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/step-edge.webp" width="1600" height="900" alt="Машинка очертава линията на врата"></figure><h3>Кантът</h3><p>Вратът, бакенбардите, зад ушите. Тук се вижда кой бръснар бърза.</p></li>
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/step-mirror.webp" width="1600" height="900" alt="Усмихнат клиент с огледало в ръка"></figure><h3>Огледалото</h3><p>Виждаш се и отзад. Ако нещо те дразни, сядаш обратно.</p></li>
-  </ol>
-</div></section>
+<section class="block dark crit" id="steps">
+  <div class="wrap rail">
+    <div class="crit-text">
+      <p class="label">40 минути на стола</p>
+      <h2>Критика на чистия кант</h2>
+      <p>Тук сме по средата на работата. Избери точка и виж какво гледа бръснарят.</p>
+      <ol id="crit-notes" aria-live="polite">
+        <li><h3>Дължината</h3><p>Показваме ти с пръсти колко ще падне. Режем, след като кимнеш.</p></li>
+        <li class="on"><h3>Линията</h3><p>Още се вижда, значи не сме готови. Сваляме на степени, докато преходът изчезне.</p></li>
+        <li><h3>Слепоочието</h3><p>Ъгълът е еднакъв от двете страни. Сравняваме ги в огледалото, не на око.</p></li>
+        <li><h3>Вратът</h3><p>Чистим врата и зад ушите. Тук се вижда кой бръснар бърза.</p></li>
+      </ol>
+      <p class="crit-end">Накрая получаваш огледало. Ако нещо те дразни, сядаш обратно.</p>
+    </div>
+  </div>
+  <figure class="crit-pic">
+    <img loading="lazy" src="assets/img/critique.webp" width="1800" height="1538" alt="Машинка оформя слепоочието, а над ухото още личи линията на преливането">
+    <button type="button" aria-pressed="false" style="--x:47%;--y:21%"><i>1</i>Дължината</button>
+    <button type="button" aria-pressed="true" style="--x:36%;--y:66.5%"><i>2</i>Линията</button>
+    <button type="button" aria-pressed="false" class="flip" style="--x:70%;--y:55%"><i>3</i>Слепоочието</button>
+    <button type="button" aria-pressed="false" style="--x:20%;--y:86%"><i>4</i>Вратът</button>
+  </figure>
+</section>
 
 <section class="block sand" id="faq"><div class="wrap rail split">
   <div class="col">
