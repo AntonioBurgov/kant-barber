@@ -2,13 +2,13 @@
 # Cuts the header video into WebP frames for the scroll hero, plus stills for the page.
 # Usage: scripts/make-frames.sh [video.mp4]      (STILLS_ONLY=1 remakes only the pictures)
 # Needs ffmpeg and cwebp. Desktop: every frame, the full 1920×1080 of the source.
-# Phones: every 2nd frame, a 3:4 crop around the action (x 843–1653 of 1920), 720×960.
+# Phones: every 2nd frame, a 3:4 crop around the action (x 843–1653 of 1920), at its own 810×1080.
 set -euo pipefail
 
 SRC="${1:-$HOME/Desktop/Header sections/Barber_cutting_hair_in_shop_2a9faede_1080p.mp4}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 QD="${QD:-74}"   # desktop WebP quality
-QM="${QM:-70}"   # phone WebP quality
+QM="${QM:-74}"   # phone WebP quality
 QS="${QS:-74}"   # stills quality
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -20,7 +20,7 @@ mkdir -p "$ROOT/assets/frames/d" "$ROOT/assets/frames/m" "$ROOT/assets/img"
 
 ffmpeg -v error -y -i "$SRC" -an -vf "unsharp=5:5:0.35:3:3:0" -fps_mode passthrough "$TMP/d/f%03d.png"
 ffmpeg -v error -y -i "$SRC" -an \
-  -vf "select='not(mod(n\,2))',crop=810:1080:843:0,scale=720:960:flags=lanczos,unsharp=3:3:0.35:3:3:0" -fps_mode passthrough "$TMP/m/f%03d.png"
+  -vf "select='not(mod(n\,2))',crop=810:1080:843:0,unsharp=3:3:0.35:3:3:0" -fps_mode passthrough "$TMP/m/f%03d.png"
 
 encode() { # $1 folder, $2 quality; six at a time
   ls "$TMP/$1" | sed 's/\.png$//' | xargs -P 6 -I{} cwebp -quiet -q "$2" -m 6 -sharp_yuv "$TMP/$1/{}.png" -o "$ROOT/assets/frames/$1/{}.webp"
